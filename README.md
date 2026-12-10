@@ -2,7 +2,7 @@
 
 ![Testes](https://github.com/ViniciusSouzaCosta/Topicos-Especiais-Entrega2/actions/workflows/testes.yml/badge.svg)
 
-Entrega Única (2+3) da disciplina **Tópicos Especias para Computação 2 ** — UEA/EST, do curso de Sistemas de Informação.
+Entrega Única (2+3) da disciplina Tópicos Especias para Computação 2 da UEA/EST, do curso de Sistemas de Informação.
 
 O sistema sob teste é o mesmo da Entrega 1: uma aplicação full-stack de filmes favoritos ([projeto original](https://github.com/RaimondasSileikis/react-nestjs-movies-db), de Raimondas Sileikis) com frontend React (`movies-db/`), API NestJS + Prisma (`movies-db-server/`) e PostgreSQL. O código da aplicação não foi alterado; todo o trabalho desta entrega está nas pastas listadas abaixo.
 
