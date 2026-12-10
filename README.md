@@ -163,7 +163,7 @@ Aplicação original: [Raimondas Sileikis](https://github.com/RaimondasSileikis/
 
 ## Integrantes
 
-Vinícius Souza Costa
-Arthur Vinícius Menezes
-José Victor de Matos
-Felipe Alves Lopes
+-Vinícius Souza Costa 
+/ Arthur Vinícius Menezes
+/ José Victor de Matos
+/ Felipe Alves Lopes
