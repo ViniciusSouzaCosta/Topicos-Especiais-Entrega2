@@ -160,3 +160,10 @@ As execuções do CI também ficam disponíveis na aba *Actions* (artefatos `rel
 ## Créditos
 
 Aplicação original: [Raimondas Sileikis](https://github.com/RaimondasSileikis/react-nestjs-movies-db). O README original, com detalhes da aplicação, está em `docs/README_APP_ORIGINAL.md`.
+
+## Integrantes
+
+Vinícius Souza Costa
+Arthur Vinícius Menezes
+José Victor de Matos
+Felipe Alves Lopes
