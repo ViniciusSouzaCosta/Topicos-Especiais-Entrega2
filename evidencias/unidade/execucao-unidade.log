@@ -1,0 +1,59 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.3.4, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.18', 'Platform': 'Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39', 'Packages': {'pytest': '8.3.4', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.15.1', 'platformdirs': '4.13.5', 'metadata': '3.1.1', 'html': '4.1.1'}, 'JAVA_HOME': '/usr/lib/jvm/java-21-openjdk-amd64'}
+rootdir: /home/claude/react-nestjs-movies-db/tests/unit
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.15.1, platformdirs-4.13.5, metadata-3.1.1, html-4.1.1
+collecting ... collected 26 items
+
+test_auth_service.py::test_signup_grava_hash_da_senha_e_devolve_token PASSED [  3%]
+test_auth_service.py::test_signup_email_duplicado_vira_403_credentials_taken PASSED [  7%]
+test_auth_service.py::test_signup_repassa_erro_inesperado_do_banco_sem_mascarar PASSED [ 11%]
+test_auth_service.py::test_signin_com_senha_correta_devolve_token PASSED [ 15%]
+test_auth_service.py::test_signin_usuario_inexistente_vira_403_sem_verificar_senha PASSED [ 19%]
+test_auth_service.py::test_signin_senha_incorreta_tem_a_mesma_mensagem_e_nao_emite_token PASSED [ 23%]
+test_auth_service.py::test_sign_token_usa_segredo_da_configuracao_e_validade_de_120_min PASSED [ 26%]
+test_movie_service.py::test_get_movies_consulta_somente_os_filmes_do_usuario PASSED [ 30%]
+test_movie_service.py::test_get_movie_by_id_filtra_por_id_e_por_dono PASSED [ 34%]
+test_movie_service.py::test_create_movie_associa_o_filme_ao_usuario_logado PASSED [ 38%]
+test_movie_service.py::test_edit_movie_atualiza_quando_o_filme_e_do_usuario PASSED [ 42%]
+test_movie_service.py::test_edit_movie_nega_com_403_e_nao_altera[filme-inexistente] PASSED [ 46%]
+test_movie_service.py::test_edit_movie_nega_com_403_e_nao_altera[filme-de-outro-usuario] PASSED [ 50%]
+test_movie_service.py::test_delete_movie_remove_quando_o_filme_e_do_usuario PASSED [ 53%]
+test_movie_service.py::test_delete_movie_nega_com_403_e_nao_remove[filme-inexistente] PASSED [ 57%]
+test_movie_service.py::test_delete_movie_nega_com_403_e_nao_remove[filme-de-outro-usuario] PASSED [ 61%]
+test_outros_modulos.py::test_jwt_strategy_carrega_usuario_do_token_sem_o_hash_da_senha PASSED [ 65%]
+test_outros_modulos.py::test_jwt_strategy_token_de_usuario_removido_resulta_em_401 XFAIL [ 69%]
+test_outros_modulos.py::test_user_service_edit_user_atualiza_e_nunca_devolve_a_senha PASSED [ 73%]
+test_outros_modulos.py::test_auth_controller_delega_ao_auth_service[signup] PASSED [ 76%]
+test_outros_modulos.py::test_auth_controller_delega_ao_auth_service[signin] PASSED [ 80%]
+test_outros_modulos.py::test_movie_controller_repassa_o_usuario_logado_ao_servico[getMovies-args0] PASSED [ 84%]
+test_outros_modulos.py::test_movie_controller_repassa_o_usuario_logado_ao_servico[getMovieById-args1] PASSED [ 88%]
+test_outros_modulos.py::test_movie_controller_repassa_o_usuario_logado_ao_servico[createMovie-args2] PASSED [ 92%]
+test_outros_modulos.py::test_movie_controller_repassa_o_usuario_logado_ao_servico[editMovie-args3] PASSED [ 96%]
+test_outros_modulos.py::test_movie_controller_repassa_o_usuario_logado_ao_servico[deleteMovie-args4] PASSED [100%]
+
+- generated xml file: /home/claude/react-nestjs-movies-db/tests/unit/reports/unit-junit.xml -
+================ cobertura de código (c8, arquivos TypeScript) =================
+----------------------|---------|----------|---------|---------|-------------------
+File                  | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------------------|---------|----------|---------|---------|-------------------
+All files             |     100 |      100 |     100 |     100 |                   
+ auth                 |     100 |      100 |     100 |     100 |                   
+  auth.controller.ts  |     100 |      100 |     100 |     100 |                   
+  auth.service.ts     |     100 |      100 |     100 |     100 |                   
+ auth/strategy        |     100 |      100 |     100 |     100 |                   
+  jwt.strategy.ts     |     100 |      100 |     100 |     100 |                   
+ movie                |     100 |      100 |     100 |     100 |                   
+  movie.controller.ts |     100 |      100 |     100 |     100 |                   
+  movie.service.ts    |     100 |      100 |     100 |     100 |                   
+ user                 |     100 |      100 |     100 |     100 |                   
+  user.service.ts     |     100 |      100 |     100 |     100 |                   
+----------------------|---------|----------|---------|---------|-------------------
+Relatório HTML: /home/claude/react-nestjs-movies-db/tests/unit/reports/cobertura/index.html
+- Generated html report: file:///home/claude/react-nestjs-movies-db/tests/unit/reports/unit-report.html -
+=========================== short test summary info ============================
+XFAIL test_outros_modulos.py::test_jwt_strategy_token_de_usuario_removido_resulta_em_401 - BUG-006: token de usuário que não existe mais gera TypeError (500) em vez de 401
+======================== 25 passed, 1 xfailed in 0.49s =========================

@@ -1,0 +1,106 @@
+name: Testes
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unidade:
+    name: Unidade + cobertura (pytest + c8)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compilar o backend
+        working-directory: movies-db-server
+        run: |
+          npm ci
+          npx prisma generate
+          npm run build
+      - name: Testes de unidade (pytest)
+        working-directory: tests/unit
+        run: |
+          npm ci
+          pip install -r requirements.txt
+          pytest
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relatorio-unidade-cobertura
+          path: tests/unit/reports/
+
+  funcionais:
+    name: API (pytest) + UI (Playwright)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password123
+          POSTGRES_DB: movies
+        ports:
+          - 5435:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:password123@localhost:5435/movies?schema=public
+      JWT_SECRET: segredo-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Backend - instalar, migrar e subir
+        working-directory: movies-db-server
+        run: |
+          npm ci
+          npx prisma migrate deploy
+          npm run build
+          nohup npm run start:prod > ../backend.log 2>&1 &
+
+      - name: Frontend - instalar e subir
+        working-directory: movies-db
+        env:
+          BROWSER: none
+        run: |
+          npm ci
+          nohup npm start > ../frontend.log 2>&1 &
+
+      - name: Aguardar backend (3303) e frontend (3000)
+        run: npx --yes wait-on@8 -t 180000 tcp:localhost:3303 http://localhost:3000
+
+      - name: Testes de API (pytest)
+        working-directory: tests/api
+        run: |
+          pip install -r requirements.txt
+          pytest
+
+      - name: Testes de UI (Playwright)
+        if: success() || failure()
+        working-directory: tests/ui
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relatorios-api-ui
+          path: |
+            tests/api/reports/
+            tests/ui/reports/
+            backend.log
+            frontend.log

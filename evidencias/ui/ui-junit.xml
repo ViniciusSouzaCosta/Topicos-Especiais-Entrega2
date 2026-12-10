@@ -1,0 +1,68 @@
+<testsuites id="" name="" tests="24" failures="0" skipped="0" errors="0" time="40.197943">
+<testsuite name="01-cadastro.spec.ts" timestamp="2026-12-08T02:00:22.726Z" hostname="chromium" tests="5" failures="0" skipped="0" time="10.616" errors="0">
+<testcase name="Cadastro de usuário (RF01) › UI-01 [CT01] cadastro com dados válidos leva à tela de login e permite entrar" classname="01-cadastro.spec.ts" time="1.077">
+</testcase>
+<testcase name="Cadastro de usuário (RF01) › UI-02 [CT02] e-mail sem arroba é barrado e nenhuma requisição é enviada" classname="01-cadastro.spec.ts" time="0.549">
+</testcase>
+<testcase name="Cadastro de usuário (RF01) › UI-03 [CT03] senha com 5 caracteres deve ser recusada" classname="01-cadastro.spec.ts" time="7.606">
+<properties>
+<property name="fail" value="BUG-001: o sistema aceita senha abaixo do mínimo de 6 caracteres">
+</property>
+</properties>
+</testcase>
+<testcase name="Cadastro de usuário (RF01) › UI-04 [CT04] senha com exatamente 6 caracteres é aceita" classname="01-cadastro.spec.ts" time="0.727">
+</testcase>
+<testcase name="Cadastro de usuário (RF01) › UI-05 [CT05] campos vazios exibem os erros de validação" classname="01-cadastro.spec.ts" time="0.657">
+</testcase>
+</testsuite>
+<testsuite name="02-login.spec.ts" timestamp="2026-12-08T02:00:22.726Z" hostname="chromium" tests="4" failures="0" skipped="0" time="2.995" errors="0">
+<testcase name="Login (RF02) › UI-06 [CT06] credenciais válidas autenticam e mostram o usuário no cabeçalho" classname="02-login.spec.ts" time="0.864">
+</testcase>
+<testcase name="Login (RF02) › UI-07 [CT07] senha incorreta mostra erro 403 e não autentica" classname="02-login.spec.ts" time="0.833">
+</testcase>
+<testcase name="Login (RF02) › UI-08 [CT08] usuário inexistente mostra erro 403" classname="02-login.spec.ts" time="0.696">
+</testcase>
+<testcase name="Login (RF02) › UI-09 [CT09] campos vazios mostram erro 400" classname="02-login.spec.ts" time="0.602">
+</testcase>
+</testsuite>
+<testsuite name="03-filmes.spec.ts" timestamp="2026-12-08T02:00:22.726Z" hostname="chromium" tests="5" failures="0" skipped="0" time="6.643" errors="0">
+<testcase name="Gerenciamento de filmes (RF04–RF06) › UI-10 [CT14] adicionar filme com dados válidos o exibe na lista" classname="03-filmes.spec.ts" time="1.176">
+</testcase>
+<testcase name="Gerenciamento de filmes (RF04–RF06) › UI-11 [CT15] adicionar filme sem título mostra erro e não cria o filme" classname="03-filmes.spec.ts" time="1.146">
+</testcase>
+<testcase name="Gerenciamento de filmes (RF04–RF06) › UI-12 [CT16] editar filme com dados válidos atualiza a lista" classname="03-filmes.spec.ts" time="1.343">
+</testcase>
+<testcase name="Gerenciamento de filmes (RF04–RF06) › UI-13 [CT17] editar removendo o título mostra erro e mantém o filme" classname="03-filmes.spec.ts" time="1.695">
+</testcase>
+<testcase name="Gerenciamento de filmes (RF04–RF06) › UI-14 [CT18] remover filme após confirmação o tira da lista" classname="03-filmes.spec.ts" time="1.283">
+</testcase>
+</testsuite>
+<testsuite name="04-busca-tmdb.spec.ts" timestamp="2026-12-08T02:00:22.726Z" hostname="chromium" tests="7" failures="0" skipped="0" time="15.645" errors="0">
+<testcase name="Busca de filmes no TMDB com API mockada (RF03) › UI-15 [CT10] busca por termo existente lista os filmes retornados" classname="04-busca-tmdb.spec.ts" time="1.18">
+</testcase>
+<testcase name="Busca de filmes no TMDB com API mockada (RF03) › UI-16 [CT11] busca com campo vazio não exibe resultados nem erro" classname="04-busca-tmdb.spec.ts" time="1.168">
+</testcase>
+<testcase name="Busca de filmes no TMDB com API mockada (RF03) › UI-17 [CT12] termo inexistente mostra lista vazia sem erro" classname="04-busca-tmdb.spec.ts" time="1.078">
+</testcase>
+<testcase name="Busca de filmes no TMDB com API mockada (RF03) › UI-18 [CT13] termo com mais de 100 caracteres é enviado e a tela continua utilizável" classname="04-busca-tmdb.spec.ts" time="1.094">
+</testcase>
+<testcase name="Busca de filmes no TMDB com API mockada (RF03) › UI-19 [CT10/CT14] filme do TMDB pode ser adicionado aos favoritos" classname="04-busca-tmdb.spec.ts" time="1.827">
+</testcase>
+<testcase name="Busca de filmes no TMDB com API mockada (RF03) › UI-20 [RF03] gênero do filme do TMDB (Comedy) vem preenchido ao adicionar" classname="04-busca-tmdb.spec.ts" time="8.119">
+<properties>
+<property name="fail" value="BUG-005: o gênero não é repassado ao formulário; o campo cai sempre em &quot;action&quot;">
+</property>
+</properties>
+</testcase>
+<testcase name="Busca de filmes no TMDB com API mockada (RF03) › UI-21 [RF03] falha do TMDB (chave inválida) é exibida ao usuário" classname="04-busca-tmdb.spec.ts" time="1.179">
+</testcase>
+</testsuite>
+<testsuite name="05-autenticacao.spec.ts" timestamp="2026-12-08T02:00:22.726Z" hostname="chromium" tests="3" failures="0" skipped="0" time="3.338" errors="0">
+<testcase name="Sessão e rotas protegidas (RF07) › UI-22 [CT19] rota protegida sem login redireciona e volta após autenticar" classname="05-autenticacao.spec.ts" time="0.887">
+</testcase>
+<testcase name="Sessão e rotas protegidas (RF07) › UI-23 [CT19] token expirado é tratado como não autenticado" classname="05-autenticacao.spec.ts" time="1.005">
+</testcase>
+<testcase name="Sessão e rotas protegidas (RF07) › UI-24 [CT20] logout encerra a sessão e bloqueia a área protegida" classname="05-autenticacao.spec.ts" time="1.446">
+</testcase>
+</testsuite>
+</testsuites>

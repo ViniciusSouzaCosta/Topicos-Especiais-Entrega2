@@ -1,0 +1,56 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.3.4, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.18', 'Platform': 'Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39', 'Packages': {'pytest': '8.3.4', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.15.1', 'platformdirs': '4.13.5', 'metadata': '3.1.1', 'html': '4.1.1'}, 'JAVA_HOME': '/usr/lib/jvm/java-21-openjdk-amd64'}
+rootdir: /home/claude/react-nestjs-movies-db/tests/api
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.15.1, platformdirs-4.13.5, metadata-3.1.1, html-4.1.1
+collecting ... collected 31 items
+
+test_auth.py::test_api01_signup_dados_validos_retorna_201_e_token PASSED [  3%]
+test_auth.py::test_api02_signup_email_invalido_retorna_400 PASSED        [  6%]
+test_auth.py::test_api03_signup_senha_com_5_caracteres_deve_ser_rejeitada XFAIL [  9%]
+test_auth.py::test_api04_signup_senha_com_6_caracteres_e_aceita PASSED   [ 12%]
+test_auth.py::test_api05_signup_campos_vazios_retorna_400_com_mensagens PASSED [ 16%]
+test_auth.py::test_api06_signup_email_duplicado_retorna_403 PASSED       [ 19%]
+test_auth.py::test_api07_signup_salva_nome_e_sobrenome XFAIL (BUG-00...) [ 22%]
+test_auth.py::test_api08_signin_credenciais_validas_retorna_200_e_token_funcional PASSED [ 25%]
+test_auth.py::test_api09_signin_senha_incorreta_retorna_403 PASSED       [ 29%]
+test_auth.py::test_api10_signin_usuario_inexistente_retorna_403 PASSED   [ 32%]
+test_auth.py::test_api11_signin_campos_vazios_retorna_400 PASSED         [ 35%]
+test_auth.py::test_api12_users_me_nao_expoe_hash_da_senha PASSED         [ 38%]
+test_movies.py::test_api13_criar_filme_valido_retorna_201_e_aparece_na_lista PASSED [ 41%]
+test_movies.py::test_api14_criar_filme_com_titulo_vazio_retorna_400 PASSED [ 45%]
+test_movies.py::test_api15_criar_filme_sem_campos_opcionais_retorna_201 XFAIL [ 48%]
+test_movies.py::test_api16_buscar_filme_por_id_retorna_os_dados_salvos PASSED [ 51%]
+test_movies.py::test_api17_buscar_filme_inexistente_retorna_404 XFAIL    [ 54%]
+test_movies.py::test_api18_buscar_filme_com_id_nao_numerico_retorna_400 PASSED [ 58%]
+test_movies.py::test_api19_lista_mostra_somente_filmes_do_proprio_usuario PASSED [ 61%]
+test_movies.py::test_api20_editar_filme_com_dados_validos_persiste_alteracao PASSED [ 64%]
+test_movies.py::test_api21_editar_filme_removendo_titulo_retorna_400_e_nao_altera PASSED [ 67%]
+test_movies.py::test_api22_editar_filme_de_outro_usuario_retorna_403 PASSED [ 70%]
+test_movies.py::test_api23_remover_filme_retorna_204_e_some_da_lista PASSED [ 74%]
+test_movies.py::test_api24_remover_filme_de_outro_usuario_retorna_403_e_mantem_filme PASSED [ 77%]
+test_movies.py::test_api25_rotas_protegidas_sem_token_retornam_401[GET-/movies] PASSED [ 80%]
+test_movies.py::test_api25_rotas_protegidas_sem_token_retornam_401[GET-/movies/1] PASSED [ 83%]
+test_movies.py::test_api25_rotas_protegidas_sem_token_retornam_401[POST-/movies] PASSED [ 87%]
+test_movies.py::test_api25_rotas_protegidas_sem_token_retornam_401[PATCH-/movies/1] PASSED [ 90%]
+test_movies.py::test_api25_rotas_protegidas_sem_token_retornam_401[DELETE-/movies/1] PASSED [ 93%]
+test_movies.py::test_api25_rotas_protegidas_sem_token_retornam_401[GET-/users/me] PASSED [ 96%]
+test_movies.py::test_api26_token_invalido_retorna_401 PASSED             [100%]
+
+=============================== warnings summary ===============================
+../../../../../usr/local/lib/python3.13/site-packages/requests/__init__.py:113
+  /usr/local/lib/python3.13/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.8.0) or chardet (7.7.0)/charset_normalizer (3.5.1) doesn't match a supported version!
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/claude/react-nestjs-movies-db/tests/api/reports/api-junit.xml -
+- Generated html report: file:///home/claude/react-nestjs-movies-db/tests/api/reports/api-report.html -
+=========================== short test summary info ============================
+XFAIL test_auth.py::test_api03_signup_senha_com_5_caracteres_deve_ser_rejeitada - BUG-001: a API aceita senha com menos de 6 caracteres
+XFAIL test_auth.py::test_api07_signup_salva_nome_e_sobrenome - BUG-002: nome e sobrenome enviados no cadastro são descartados
+XFAIL test_movies.py::test_api15_criar_filme_sem_campos_opcionais_retorna_201 - BUG-003: homepage/imgUrl são opcionais no DTO mas obrigatórios no banco (500)
+XFAIL test_movies.py::test_api17_buscar_filme_inexistente_retorna_404 - BUG-004: filme inexistente devolve 200 com corpo vazio em vez de 404
+=================== 27 passed, 4 xfailed, 1 warning in 2.85s ===================
