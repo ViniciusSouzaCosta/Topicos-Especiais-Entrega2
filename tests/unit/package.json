@@ -1,0 +1,8 @@
+{
+  "name": "movies-db-unit-tests",
+  "private": true,
+  "description": "Dependência Node usada pela suíte de unidade em pytest (c8 mede a cobertura do código TypeScript)",
+  "devDependencies": {
+    "c8": "10.1.3"
+  }
+}
